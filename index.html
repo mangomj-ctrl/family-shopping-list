@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Familiens inköpslista</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #f5f5f5;
+    }
+    h1 { color: #333; }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 16px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    li.done span { text-decoration: line-through; color: #aaa; }
+    .delete { background: #e74c3c; padding: 6px 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>🛒 Inköpslista</h1>
+  <div class="input-row">
+    <input type="text" id="itemInput" placeholder="Lägg till vara..." />
+    <button onclick="addItem()">Lägg till</button>
+  </div>
+  <ul id="shoppingList"></ul>
+
+  <script>
+    function addItem() {
+      const input = document.getElementById('itemInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span onclick="toggleDone(this)">${text}</span>
+        <button class="delete" onclick="this.parentElement.remove()">Ta bort</button>
+      `;
+      document.getElementById('shoppingList').appendChild(li);
+      input.value = '';
+    }
+
+    function toggleDone(el) {
+      el.parentElement.classList.toggle('done');
+    }
+
+    document.getElementById('itemInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') addItem();
+    });
+  </script>
+</body>
+</html>
